@@ -1,0 +1,47 @@
+---
+import EmailContato from '../../components/EmailContato.astro';
+import { LEGAL_NAME } from '../../data/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Exclusão de dados"
+  description="Como pedir a exclusão dos dados tratados pela Central de Conversas, inclusive os recebidos da Meta."
+>
+  <article class="prose-site max-w-content mx-auto px-4 py-16">
+    <h1 class="mb-2 text-3xl font-bold tracking-tight md:text-4xl">Exclusão de dados</h1>
+    <p class="text-muted-foreground">
+      Central de Conversas, da {LEGAL_NAME}. Atualizada em 17 de dezembro de 2026.
+    </p>
+
+    <h2>Empresa cliente: remover o acesso à conta do WhatsApp</h2>
+    <ul>
+      <li>
+        Desconecte o número no portal da sua instalação, em Números. O token de acesso é descartado
+        e a instalação deixa de receber mensagens daquele número.
+      </li>
+      <li>
+        Remova o aplicativo da {LEGAL_NAME} das integrações do seu portfólio empresarial na Meta.
+      </li>
+      <li>
+        Número em coexistência com o aplicativo WhatsApp Business: no celular, abra Configurações,
+        Conta, Plataforma de Negócios e toque em Desconectar.
+      </li>
+    </ul>
+
+    <h2>Empresa cliente: excluir os dados guardados por nós</h2>
+    <p>
+      Escreva para <EmailContato /> a partir do e-mail do dono da conta, informando o CNPJ.
+      Excluímos os dados de cadastro e confirmamos por e-mail em até 15 dias, mantendo só o que a
+      lei obriga a guardar, como os registros fiscais. As conversas ficam na instalação da empresa,
+      que pode apagá-las a qualquer momento.
+    </p>
+
+    <h2>Pessoa que conversou com uma empresa cliente</h2>
+    <p>
+      As suas mensagens estão na instalação da empresa com quem você conversou, que é a
+      controladora. Peça a exclusão a ela. Se precisar de ajuda para identificá-la, escreva para{' '}
+      <EmailContato />.
+    </p>
+  </article>
+</BaseLayout>

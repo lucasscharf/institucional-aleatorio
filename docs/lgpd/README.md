@@ -9,3 +9,10 @@ O site não coleta dados de visitantes: não tem formulário, cookie, analytics 
 | Mensagens de quem procura a empresa por e-mail, WhatsApp ou LinkedIn | Fora do site, na caixa do canal usado | Procedimentos preliminares de contrato (art. 7º, V) | Enquanto durar a conversa ou o contrato |
 
 A política publicada fica em `apps/site/src/pages/privacidade.astro` e muda junto com esta tabela.
+
+## Políticas dos produtos
+
+- `apps/site/src/pages/privacidade/central-de-conversas.astro`: política da Central de Conversas e do app da Meta, escrita a partir do `docs/lgpd/README.md` do repositório `central-conversas`. Muda junto com ele.
+- `apps/site/src/pages/privacidade/exclusao-de-dados.astro`: instruções de exclusão de dados, a URL pedida pela Meta nas configurações do app.
+
+As duas são proposta técnica e passam pela revisão jurídica junto com o registro de LGPD da Central de Conversas.

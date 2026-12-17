@@ -1,0 +1,17 @@
+---
+import { contactChannels } from '../data/site';
+import SemOfuscacao from './SemOfuscacao.astro';
+
+// E-mail de contato configurado no build (ADR-0003). Sem ele, aponta para a seção de contato.
+const email = contactChannels({ email: import.meta.env.PUBLIC_CONTACT_EMAIL }).find(
+  (channel) => channel.kind === 'email',
+);
+---
+
+{email ? (
+  <SemOfuscacao>
+    <a href={email.href}>{email.label}</a>
+  </SemOfuscacao>
+) : (
+  <a href="/#contato">os canais da seção de contato</a>
+)}

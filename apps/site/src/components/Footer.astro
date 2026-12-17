@@ -2,8 +2,10 @@
 import {
   CITY,
   CNPJ,
-  COMPANY_NAME,
+  FULL_ADDRESS,
+  LEGAL_NAME,
   NAV_LINKS,
+  REGION,
   SOCIAL_LINKS,
   STATE,
   contactChannels,
@@ -25,8 +27,8 @@ const year = new Date().getFullYear();
     <div class="flex max-w-sm flex-col gap-4">
       <AleatorioLogo />
       <p class="text-muted-foreground text-sm">
-        Consultoria e desenvolvimento de software. {CITY}, {STATE}, com atendimento remoto em todo o
-        Brasil e no exterior.
+        Consultoria e desenvolvimento de software. {CITY}, {STATE}, na {REGION}, com atendimento
+        remoto em todo o Brasil e no exterior.
       </p>
     </div>
 
@@ -76,7 +78,10 @@ const year = new Date().getFullYear();
   </div>
   <div class="border-border border-t">
     <div class="max-w-content text-muted-foreground mx-auto flex flex-col gap-2 px-4 py-6 text-xs md:flex-row md:justify-between">
-      <p>{`© ${year} ${COMPANY_NAME}${cnpj ? `. CNPJ ${cnpj}` : ''}`}</p>
+      <div class="flex flex-col gap-1">
+        <p>{`© ${year} ${LEGAL_NAME}${cnpj ? `. CNPJ ${cnpj}` : ''}.`}</p>
+        <p>{FULL_ADDRESS}.</p>
+      </div>
       <a href="/privacidade" class="hover:text-foreground">
         Política de privacidade
       </a>

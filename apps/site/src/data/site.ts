@@ -2,14 +2,24 @@
 
 export const COMPANY_NAME = 'Aleatório Soluções em TI';
 export const COMPANY_SHORT_NAME = 'Aleatório';
-export const CITY = 'Florianópolis';
+/** Nome empresarial do cartão CNPJ (com acentos; a Receita grava em maiúsculas sem acento). */
+export const LEGAL_NAME = 'Aleatório Soluções em TI Ltda';
+export const CITY = 'São José';
 export const STATE = 'SC';
+export const REGION = 'Grande Florianópolis';
+/** Endereço da matriz no cartão CNPJ, que é público no cadastro da Receita Federal. */
+export const ADDRESS = {
+  street: 'Av. Brasil, 538',
+  district: 'Bela Vista',
+  postalCode: '88110-500',
+} as const;
+export const FULL_ADDRESS = `${ADDRESS.street}, ${ADDRESS.district}, ${CITY}, ${STATE}, CEP ${ADDRESS.postalCode}`;
 /** CNPJ da empresa: dado público do cadastro da Receita Federal (ADR-0003). */
 export const CNPJ = '68263435000162';
 
 export const DESCRIPTION =
   'Arquitetura, desenvolvimento e operação de software para sistemas que não podem parar: ' +
-  'pagamentos, segurança, energia, educação e gestão. Consultoria sênior em Florianópolis, ' +
+  'pagamentos, segurança, energia, educação e gestão. Consultoria sênior na Grande Florianópolis, ' +
   'com atendimento remoto em todo o Brasil.';
 
 export const NAV_LINKS = [

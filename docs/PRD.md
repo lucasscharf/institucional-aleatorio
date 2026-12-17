@@ -24,12 +24,13 @@ Donos e gestores de pequenas e médias empresas com um sistema crítico, e líde
 | INS-01 | Página inicial com hero, números, serviços, resultados, setores, método, quem somos, tecnologias e contato. |
 | INS-02 | Conteúdo baseado no currículo do fundador; resultados de empresas anteriores atribuídos a elas. |
 | INS-03 | Contato pelo LinkedIn sempre; e-mail e WhatsApp quando configurados no build. CNPJ no rodapé, na política de privacidade e no JSON-LD. |
-| INS-04 | Política de privacidade em `/privacidade`. |
+| INS-04 | Política de privacidade do site em `/privacidade`; dos produtos em `/privacidade/<produto>` (hoje, `central-de-conversas`), e instruções de exclusão de dados em `/privacidade/exclusao-de-dados`, exigidas pelo app da Meta. |
 | INS-05 | Visual corporativo com o design system compartilhado e o logo no `BrandLogo`. |
 | INS-06 | Funciona no celular, com menu sem JavaScript. |
 | INS-07 | SEO básico: título, descrição, canonical, Open Graph, sitemap, robots e JSON-LD da organização. |
 | INS-08 | Nenhuma coleta de dados: sem formulário, cookie, analytics ou recurso de terceiros. |
 | INS-09 | `www.aleatoriosolucoes.com.br` redireciona (301) para o apex. |
+| INS-10 | Rodapé com nome empresarial, CNPJ e endereço iguais aos do cartão CNPJ, para a verificação da empresa na Meta. |
 
 ## Fora do escopo por enquanto
 

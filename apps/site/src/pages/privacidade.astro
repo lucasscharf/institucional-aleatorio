@@ -1,5 +1,12 @@
 ---
-import { CITY, CNPJ, COMPANY_NAME, STATE, contactChannels, formatCnpj } from '../data/site';
+import {
+  CNPJ,
+  COMPANY_NAME,
+  FULL_ADDRESS,
+  LEGAL_NAME,
+  contactChannels,
+  formatCnpj,
+} from '../data/site';
 import SemOfuscacao from '../components/SemOfuscacao.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -17,7 +24,7 @@ const email = contactChannels({ email: import.meta.env.PUBLIC_CONTACT_EMAIL }).f
     <p class="text-muted-foreground">Atualizada em 17 de dezembro de 2026.</p>
 
     <p>
-      Controladora: {COMPANY_NAME}, CNPJ {formatCnpj(CNPJ)}, {CITY}, {STATE}.
+      Controladora: {LEGAL_NAME}, CNPJ {formatCnpj(CNPJ)}, {FULL_ADDRESS}.
     </p>
 
     <h2>O que este site coleta</h2>
@@ -39,6 +46,12 @@ const email = contactChannels({ email: import.meta.env.PUBLIC_CONTACT_EMAIL }).f
       Se você nos procurar por e-mail, WhatsApp ou LinkedIn, usaremos os dados que você enviar
       apenas para responder e conduzir a conversa sobre o seu projeto (LGPD, art. 7º, incisos V e
       IX). Você pode pedir a qualquer momento para consultar, corrigir ou excluir esses dados.
+    </p>
+
+    <h2>Produtos</h2>
+    <p>
+      Esta política vale para este site. Os produtos têm política própria:
+      <a href="/privacidade/central-de-conversas">Central de Conversas</a>.
     </p>
 
     <h2>Contato sobre privacidade</h2>

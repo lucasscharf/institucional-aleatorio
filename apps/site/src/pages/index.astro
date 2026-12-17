@@ -24,7 +24,7 @@ import {
   TECHNOLOGIES,
   TIMELINE,
 } from '../data/conteudo';
-import { CITY, COMPANY_NAME, DESCRIPTION, STATE, contactChannels } from '../data/site';
+import { CITY, COMPANY_NAME, DESCRIPTION, REGION, STATE, contactChannels } from '../data/site';
 import { organizationJsonLd } from '../data/structured-data';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -71,7 +71,7 @@ const heroTags = [
         <div class="flex flex-col gap-6">
           <p class="border-border text-muted-foreground inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1 text-sm">
             <MapPin className="text-primary size-4" aria-hidden="true" />
-            Consultoria e desenvolvimento de software em {CITY}
+            Consultoria e desenvolvimento de software na {REGION}
           </p>
           <h1
             id="hero-titulo"
@@ -249,7 +249,7 @@ const heroTags = [
     <div class="grid gap-12 lg:grid-cols-2">
       <div class="flex flex-col gap-4 text-lg">
         <p>
-          A {COMPANY_NAME} nasceu em {CITY} para levar a empresas de todos os tamanhos o padrão de
+          A {COMPANY_NAME} nasceu na {REGION} para levar a empresas de todos os tamanhos o padrão de
           engenharia das grandes plataformas digitais: decisões registradas, testes automatizados e
           sistemas observáveis.
         </p>
@@ -364,7 +364,7 @@ const heroTags = [
         </SemOfuscacao>
         <p class="text-muted-foreground flex items-center gap-2 text-sm">
           <MapPin className="size-4" aria-hidden="true" />
-          {CITY}, {STATE}. Atendimento remoto em todo o Brasil e no exterior.
+          {CITY}, {STATE}, na {REGION}. Atendimento remoto em todo o Brasil e no exterior.
         </p>
       </div>
     </section>

@@ -44,6 +44,9 @@ vazio() { [ -z "$1" ]; }
 
 checar "/ responde 200" igual "$(status / "$APEX")" 200
 checar "/privacidade responde 200" igual "$(status /privacidade "$APEX")" 200
+checar "política da Central de Conversas responde 200" \
+  igual "$(status /privacidade/central-de-conversas "$APEX")" 200
+checar "exclusão de dados responde 200" igual "$(status /privacidade/exclusao-de-dados "$APEX")" 200
 checar "sitemap responde 200" igual "$(status /sitemap-index.xml "$APEX")" 200
 checar "caminho inexistente responde 404" igual "$(status /nao-existe "$APEX")" 404
 checar "404 usa a página própria" contem "$(curl -s -H "Host: $APEX" "$url/nao-existe")" 'Página não encontrada'
@@ -69,11 +72,14 @@ if [ -n "$EMAIL" ]; then
   # os marcadores <!--email_off--> (componente SemOfuscacao).
   fora_dos_marcadores() { perl -0pe 's/<!--email_off-->.*?<!--\/email_off-->//gs' <<<"$1"; }
   sem_email_exposto() { ! grep -q "$EMAIL" <<<"$(fora_dos_marcadores "$1")"; }
-  privacidade="$(curl -s -H "Host: $APEX" "$url/privacidade")"
-  checar "e-mail publicado na home" contem "$pagina" "mailto:$EMAIL"
-  checar "e-mail da home protegido da ofuscação" sem_email_exposto "$pagina"
-  checar "e-mail publicado na privacidade" contem "$privacidade" "mailto:$EMAIL"
-  checar "e-mail da privacidade protegido da ofuscação" sem_email_exposto "$privacidade"
+  # Texto colado ao link ("privacidade:contato@") é espaço perdido antes de um componente.
+  sem_texto_colado() { ! grep -Eq '[[:alnum:]:]<!--email_off-->' <<<"$1"; }
+  for caminho in / /privacidade /privacidade/central-de-conversas /privacidade/exclusao-de-dados; do
+    conteudo="$(curl -s -H "Host: $APEX" "$url$caminho")"
+    checar "$caminho publica o e-mail" contem "$conteudo" "mailto:$EMAIL"
+    checar "$caminho protege o e-mail da ofuscação" sem_email_exposto "$conteudo"
+    checar "$caminho tem espaço antes do e-mail" sem_texto_colado "$conteudo"
+  done
 fi
 
 if [ "$falhas" -gt 0 ]; then

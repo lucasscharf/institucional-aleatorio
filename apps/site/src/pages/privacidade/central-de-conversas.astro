@@ -1,0 +1,109 @@
+---
+import EmailContato from '../../components/EmailContato.astro';
+import { CNPJ, FULL_ADDRESS, LEGAL_NAME, formatCnpj } from '../../data/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Política de privacidade da Central de Conversas"
+  description="Como a Central de Conversas trata dados pessoais e os dados recebidos da plataforma da Meta (WhatsApp)."
+>
+  <article class="prose-site max-w-content mx-auto px-4 py-16">
+    <h1 class="mb-2 text-3xl font-bold tracking-tight md:text-4xl">
+      Política de privacidade da Central de Conversas
+    </h1>
+    <p class="text-muted-foreground">Atualizada em 17 de dezembro de 2026.</p>
+
+    <h2>Quem somos</h2>
+    <p>
+      A Central de Conversas é um software de atendimento pelo WhatsApp desenvolvido e licenciado
+      pela {LEGAL_NAME}, CNPJ {formatCnpj(CNPJ)}, {FULL_ADDRESS}. Contato sobre privacidade:{' '}
+      <EmailContato />.
+    </p>
+
+    <h2>Como o produto funciona</h2>
+    <p>
+      Cada empresa cliente usa uma instalação própria da Central de Conversas, que roda no servidor
+      da própria empresa ou, durante o teste gratuito, num servidor nosso. A empresa conecta os
+      números de WhatsApp dela pela plataforma da Meta e atende os clientes dela por essa
+      instalação.
+    </p>
+
+    <h2>Papéis no tratamento</h2>
+    <ul>
+      <li>
+        A empresa cliente é a controladora dos dados da equipe dela e das conversas com os clientes
+        dela.
+      </li>
+      <li>
+        A {LEGAL_NAME} é a controladora dos dados de cadastro, ativação e cobrança da empresa
+        cliente.
+      </li>
+      <li>
+        A {LEGAL_NAME} atua como operadora, seguindo as instruções da empresa cliente, quando
+        hospeda o teste gratuito, quando presta suporte com acesso autorizado à instalação e quando
+        encaminha o tráfego da instalação.
+      </li>
+    </ul>
+
+    <h2>Dados recebidos da plataforma da Meta</h2>
+    <p>
+      Ao conectar um número pelo cadastro incorporado da Meta (Embedded Signup), a empresa autoriza
+      o aplicativo da {LEGAL_NAME} a acessar a conta do WhatsApp Business e os números que ela
+      escolher. As permissões usadas são <code>whatsapp_business_messaging</code>, para enviar e
+      receber mensagens, e <code>whatsapp_business_management</code>, para gerir a conta, os números
+      e os modelos de mensagem.
+    </p>
+    <ul>
+      <li>
+        Identificadores da conta e dos números e o token de acesso: guardados só na instalação da
+        empresa cliente e nunca registrados em log. Servem para enviar e receber mensagens, gerir
+        modelos e consultar o consumo cobrado pela Meta.
+      </li>
+      <li>
+        Mensagens, mídias, nome de perfil e telefone de quem conversa com a empresa: chegam pela
+        Meta e ficam guardados na instalação da empresa cliente. Quando passam pela nossa
+        infraestrutura, é só para serem encaminhados à instalação, sem gravação do conteúdo.
+      </li>
+    </ul>
+    <p>
+      Não vendemos esses dados, não os usamos para publicidade e não os usamos para treinar modelos
+      de inteligência artificial. Quando a empresa cliente ativa o agente de IA, ele usa a chave e o
+      provedor contratados pela própria empresa.
+    </p>
+
+    <h2>Com quem os dados são compartilhados</h2>
+    <ul>
+      <li>Meta, provedora do WhatsApp, contratada diretamente pela empresa cliente.</li>
+      <li>Cloudflare, quando a empresa usa o nosso túnel para publicar a instalação.</li>
+      <li>Provedor de e-mail transacional, para convites e alertas da instalação.</li>
+    </ul>
+
+    <h2>Retenção</h2>
+    <p>
+      O token de acesso existe enquanto o número estiver conectado; ao desconectar, ele é
+      descartado. As conversas ficam na instalação pelo prazo que a empresa cliente configurar. As
+      cópias de segurança seguem a política da instalação, por padrão 7 diárias, 4 semanais e 6
+      mensais. Os dados de cadastro da empresa cliente ficam conosco enquanto durar o contrato e
+      pelo prazo exigido por lei depois dele.
+    </p>
+
+    <h2>Segurança</h2>
+    <p>
+      Tráfego cifrado com TLS, login centralizado com controle de acesso por papel e por número,
+      segredos fora de logs e cópias de segurança cifradas.
+    </p>
+
+    <h2>Direitos do titular</h2>
+    <p>
+      Quem conversou com uma empresa cliente deve fazer os pedidos da LGPD (art. 18) à própria
+      empresa, que é a controladora; nós a ajudamos a atendê-los. Pedidos sobre dados que a{' '}
+      {LEGAL_NAME} controla podem ser feitos por <EmailContato />, com resposta em até 15 dias.
+    </p>
+
+    <h2>Exclusão de dados</h2>
+    <p>
+      As instruções estão em <a href="/privacidade/exclusao-de-dados">exclusão de dados</a>.
+    </p>
+  </article>
+</BaseLayout>
