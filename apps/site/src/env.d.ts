@@ -5,8 +5,6 @@ interface ImportMetaEnv {
   readonly PUBLIC_CONTACT_EMAIL?: string;
   /** WhatsApp de contato, só dígitos com DDI e DDD. Vazio: não aparece. */
   readonly PUBLIC_CONTACT_WHATSAPP?: string;
-  /** CNPJ exibido no rodapé. Vazio: não aparece. */
-  readonly PUBLIC_CNPJ?: string;
 }
 
 interface ImportMeta {

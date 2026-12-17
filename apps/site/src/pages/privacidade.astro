@@ -1,5 +1,5 @@
 ---
-import { COMPANY_NAME, contactChannels } from '../data/site';
+import { CITY, CNPJ, COMPANY_NAME, STATE, contactChannels, formatCnpj } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const email = contactChannels({ email: import.meta.env.PUBLIC_CONTACT_EMAIL }).find(
@@ -14,6 +14,10 @@ const email = contactChannels({ email: import.meta.env.PUBLIC_CONTACT_EMAIL }).f
   <article class="prose-site max-w-content mx-auto px-4 py-16">
     <h1 class="mb-2 text-3xl font-bold tracking-tight md:text-4xl">Política de privacidade</h1>
     <p class="text-muted-foreground">Atualizada em 17 de dezembro de 2026.</p>
+
+    <p>
+      Controladora: {COMPANY_NAME}, CNPJ {formatCnpj(CNPJ)}, {CITY}, {STATE}.
+    </p>
 
     <h2>O que este site coleta</h2>
     <p>

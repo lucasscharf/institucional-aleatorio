@@ -9,6 +9,7 @@ describe('organizationJsonLd', () => {
     expect(data.name).toBe(COMPANY_NAME);
     expect(data.url).toBe('https://aleatoriosolucoes.com.br/');
     expect(data.logo).toBe('https://aleatoriosolucoes.com.br/favicon.svg');
+    expect(data.taxID).toBe('68.263.435/0001-62');
   });
 
   it('não publica e-mail nem telefone', () => {

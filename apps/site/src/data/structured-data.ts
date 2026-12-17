@@ -1,4 +1,4 @@
-import { CITY, COMPANY_NAME, DESCRIPTION, SOCIAL_LINKS, STATE } from './site';
+import { CITY, CNPJ, COMPANY_NAME, DESCRIPTION, SOCIAL_LINKS, STATE, formatCnpj } from './site';
 
 /** JSON-LD da empresa (schema.org), para buscadores mostrarem nome, local e perfis. */
 export function organizationJsonLd(siteUrl: string): Record<string, unknown> {
@@ -10,6 +10,7 @@ export function organizationJsonLd(siteUrl: string): Record<string, unknown> {
     url,
     logo: new URL('/favicon.svg', siteUrl).toString(),
     description: DESCRIPTION,
+    taxID: formatCnpj(CNPJ),
     areaServed: 'BR',
     address: {
       '@type': 'PostalAddress',

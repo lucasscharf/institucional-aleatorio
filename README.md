@@ -21,4 +21,4 @@ make help      # todos os alvos
 
 O texto da página fica em `apps/site/src/data/conteudo.ts` (serviços, resultados, setores, método, trajetória e tecnologias) e em `apps/site/src/data/site.ts` (nome, menu, redes). Os fatos vêm do currículo do fundador. Resultados obtidos em empresas anteriores aparecem atribuídos a elas, nunca como clientes da Aleatório.
 
-O contato pessoal não entra no repositório, que é público. E-mail, WhatsApp e CNPJ entram só pelo build (`CONTACT_EMAIL`, `CONTACT_WHATSAPP`, `CNPJ`; ADR-0003). Sem eles, o site mostra o LinkedIn.
+O contato pessoal não entra no repositório, que é público. E-mail e WhatsApp entram só pelo build (`CONTACT_EMAIL`, `CONTACT_WHATSAPP`; ADR-0003). Sem eles, o site mostra o LinkedIn. O CNPJ, dado público da empresa, fica em `apps/site/src/data/site.ts`.

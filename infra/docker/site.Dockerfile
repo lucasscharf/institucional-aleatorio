@@ -1,13 +1,12 @@
 # Imagem do site: build estático do Astro servido por um Caddy sem TLS (o TLS termina na
 # Cloudflare, ADR-0002). Contexto de build: raiz do repositório.
 #   docker build -f infra/docker/site.Dockerfile -t institucional-site:local .
-# Contato opcional (ADR-0003): --build-arg CONTACT_EMAIL=... CONTACT_WHATSAPP=... CNPJ=...
+# Contato opcional (ADR-0003): --build-arg CONTACT_EMAIL=... CONTACT_WHATSAPP=...
 
 FROM node:24.22.3-alpine AS build
 ARG SITE_URL=https://aleatoriosolucoes.com.br
 ARG CONTACT_EMAIL=
 ARG CONTACT_WHATSAPP=
-ARG CNPJ=
 WORKDIR /repo
 ENV CI=true \
     COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
@@ -15,8 +14,7 @@ ENV CI=true \
     pnpm_config_store_dir=/pnpm/store \
     PUBLIC_SITE_URL=$SITE_URL \
     PUBLIC_CONTACT_EMAIL=$CONTACT_EMAIL \
-    PUBLIC_CONTACT_WHATSAPP=$CONTACT_WHATSAPP \
-    PUBLIC_CNPJ=$CNPJ
+    PUBLIC_CONTACT_WHATSAPP=$CONTACT_WHATSAPP
 RUN corepack enable
 
 # pnpm fetch só precisa do lockfile: a camada do store é reaproveitada enquanto as

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { SOCIAL_LINKS, contactChannels, formatCnpj } from './site';
+import { CNPJ, SOCIAL_LINKS, contactChannels, formatCnpj, isValidCnpj } from './site';
 
 describe('contactChannels', () => {
   it('sem configuração publica só o LinkedIn', () => {
@@ -26,14 +26,23 @@ describe('contactChannels', () => {
 });
 
 describe('formatCnpj', () => {
-  it('formata 14 dígitos', () => {
-    expect(formatCnpj('12345678000190')).toBe('12.345.678/0001-90');
-    expect(formatCnpj('12.345.678/0001-90')).toBe('12.345.678/0001-90');
+  it('formata o CNPJ da empresa, com ou sem pontuação', () => {
+    expect(formatCnpj(CNPJ)).toBe('68.263.435/0001-62');
+    expect(formatCnpj('68.263.435/0001-62')).toBe('68.263.435/0001-62');
   });
 
-  it('devolve null para vazio ou tamanho errado', () => {
+  it('devolve null para vazio, tamanho errado ou dígito verificador errado', () => {
     expect(formatCnpj(undefined)).toBeNull();
     expect(formatCnpj('')).toBeNull();
     expect(formatCnpj('123')).toBeNull();
+    expect(formatCnpj('68263435000161')).toBeNull();
+  });
+});
+
+describe('isValidCnpj', () => {
+  it('aceita o CNPJ da empresa e recusa sequências repetidas', () => {
+    expect(isValidCnpj(CNPJ)).toBe(true);
+    expect(isValidCnpj('11111111111111')).toBe(false);
+    expect(isValidCnpj('68263435000172')).toBe(false);
   });
 });

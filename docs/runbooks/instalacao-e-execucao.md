@@ -30,7 +30,7 @@ make verify
 O `verify` roda, nesta ordem:
 
 1. Prettier, ESLint e `astro check`.
-2. Vitest com cobertura mínima de 90% de linhas e 80% de ramos. Os testes cobrem o contato configurável, o CNPJ, o JSON-LD, o menu apontando para seções que existem e a ausência de telefone ou e-mail pessoal no código.
+2. Vitest com cobertura mínima de 90% de linhas e 80% de ramos. Os testes cobrem o contato configurável, os dígitos verificadores do CNPJ, o JSON-LD, o menu apontando para seções que existem e a ausência de telefone ou e-mail pessoal no código.
 3. O build do Astro.
 4. O build da imagem e o `infra/scripts/smoke.sh`, que sobe o container e confere:
    - o 200 das páginas e o 404 próprio;

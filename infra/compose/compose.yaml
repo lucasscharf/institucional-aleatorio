@@ -11,7 +11,6 @@ services:
         SITE_URL: ${SITE_URL:-https://aleatoriosolucoes.com.br}
         CONTACT_EMAIL: ${CONTACT_EMAIL:-}
         CONTACT_WHATSAPP: ${CONTACT_WHATSAPP:-}
-        CNPJ: ${CNPJ:-}
     image: ${SITE_IMAGE:-institucional-site:local}
     environment:
       SITE_HOST: ${SITE_HOST:-aleatoriosolucoes.com.br}

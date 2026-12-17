@@ -4,6 +4,8 @@ export const COMPANY_NAME = 'Aleatório Soluções em TI';
 export const COMPANY_SHORT_NAME = 'Aleatório';
 export const CITY = 'Florianópolis';
 export const STATE = 'SC';
+/** CNPJ da empresa: dado público do cadastro da Receita Federal (ADR-0003). */
+export const CNPJ = '68263435000162';
 
 export const DESCRIPTION =
   'Arquitetura, desenvolvimento e operação de software para sistemas que não podem parar: ' +
@@ -58,9 +60,26 @@ export function contactChannels(env: ContactEnv): ContactChannel[] {
   return channels;
 }
 
-/** CNPJ formatado (00.000.000/0000-00), ou null se ausente ou com tamanho errado. */
+/** CNPJ formatado (00.000.000/0000-00), ou null se ausente, com tamanho errado ou dígito inválido. */
 export function formatCnpj(value: string | undefined): string | null {
   const digits = value?.replace(/\D/g, '') ?? '';
-  if (digits.length !== 14) return null;
+  if (!isValidCnpj(digits)) return null;
   return digits.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5');
+}
+
+/** Confere os dois dígitos verificadores do CNPJ (só dígitos). */
+export function isValidCnpj(digits: string): boolean {
+  if (!/^\d{14}$/.test(digits) || /^(\d)\1{13}$/.test(digits)) return false;
+  const nums = [...digits].map(Number);
+  const check = (length: number) => {
+    let weight = length - 7;
+    let sum = 0;
+    for (let i = 0; i < length; i++) {
+      sum += (nums[i] ?? 0) * weight;
+      weight = weight === 2 ? 9 : weight - 1;
+    }
+    const rest = sum % 11;
+    return rest < 2 ? 0 : 11 - rest;
+  };
+  return check(12) === nums[12] && check(13) === nums[13];
 }

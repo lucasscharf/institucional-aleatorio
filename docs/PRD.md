@@ -23,7 +23,7 @@ Donos e gestores de pequenas e médias empresas com um sistema crítico, e líde
 | --- | --- |
 | INS-01 | Página inicial com hero, números, serviços, resultados, setores, método, quem somos, tecnologias e contato. |
 | INS-02 | Conteúdo baseado no currículo do fundador; resultados de empresas anteriores atribuídos a elas. |
-| INS-03 | Contato pelo LinkedIn sempre; e-mail, WhatsApp e CNPJ quando configurados no build. |
+| INS-03 | Contato pelo LinkedIn sempre; e-mail e WhatsApp quando configurados no build. CNPJ no rodapé, na política de privacidade e no JSON-LD. |
 | INS-04 | Política de privacidade em `/privacidade`. |
 | INS-05 | Visual corporativo com o design system compartilhado e o logo no `BrandLogo`. |
 | INS-06 | Funciona no celular, com menu sem JavaScript. |

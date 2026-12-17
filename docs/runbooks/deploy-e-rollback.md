@@ -36,7 +36,7 @@ O site roda no servidor de demos (repositório `servidor-demos`), atrás do tún
    	$(INSTITUCIONAL) up -d --build --wait --remove-orphans
    ```
 
-   O `institucional/.env` é opcional e serve só para o contato (`CONTACT_EMAIL`, `CONTACT_WHATSAPP`, `CNPJ`; ADR-0003). Fica fora do Git, com modo 0600.
+   O `institucional/.env` é opcional e serve só para o contato (`CONTACT_EMAIL`, `CONTACT_WHATSAPP`; ADR-0003). Fica fora do Git, com modo 0600.
 
 4. Em `cloudflared/config.yml`, troque a regra que hoje responde 404 para o `www` por estas duas, antes do curinga, e recrie o `cloudflared`:
 

@@ -1,6 +1,7 @@
 ---
 import {
   CITY,
+  CNPJ,
   COMPANY_NAME,
   NAV_LINKS,
   SOCIAL_LINKS,
@@ -10,7 +11,7 @@ import {
 } from '../data/site';
 import { AleatorioLogo } from './AleatorioLogo';
 
-const cnpj = formatCnpj(import.meta.env.PUBLIC_CNPJ);
+const cnpj = formatCnpj(CNPJ);
 const channels = contactChannels({
   email: import.meta.env.PUBLIC_CONTACT_EMAIL,
   whatsapp: import.meta.env.PUBLIC_CONTACT_WHATSAPP,
