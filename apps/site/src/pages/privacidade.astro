@@ -1,5 +1,6 @@
 ---
 import { CITY, CNPJ, COMPANY_NAME, STATE, contactChannels, formatCnpj } from '../data/site';
+import SemOfuscacao from '../components/SemOfuscacao.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const email = contactChannels({ email: import.meta.env.PUBLIC_CONTACT_EMAIL }).find(
@@ -43,7 +44,11 @@ const email = contactChannels({ email: import.meta.env.PUBLIC_CONTACT_EMAIL }).f
     <h2>Contato sobre privacidade</h2>
     {email ? (
       <p>
-        Escreva para <a href={email.href}>{email.label}</a>.
+        Escreva para{' '}
+        <SemOfuscacao>
+          <a href={email.href}>{email.label}</a>
+        </SemOfuscacao>
+        .
       </p>
     ) : (
       <p>Use o mesmo canal pelo qual você falou conosco, ou os canais da seção de contato.</p>

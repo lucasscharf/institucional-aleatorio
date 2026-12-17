@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Teste de integração da imagem: sobe o container e confere páginas, redirecionamento do www,
-# cabeçalhos de segurança e 404. Uso: smoke.sh <imagem> [porta]
+# cabeçalhos de segurança, 404 e o e-mail de contato. Uso: smoke.sh <imagem> [porta] [e-mail]
+# Com o e-mail, a imagem precisa ter sido construída com CONTACT_EMAIL igual a ele.
 set -euo pipefail
 
 IMAGEM="${1:?uso: smoke.sh <imagem> [porta]}"
 PORTA="${2:-18450}"
+EMAIL="${3:-}"
 NOME="institucional-smoke-$$"
 APEX=aleatoriosolucoes.com.br
 falhas=0
@@ -61,6 +63,18 @@ checar "CSS com cache imutável" contem "$(cabecalho "$css" "$APEX" cache-contro
 checar "JSON-LD presente" contem "$pagina" '<script type="application/ld+json">'
 sem_script_executavel() { ! grep -Eq '<script( src=|>)' <<<"$1"; }
 checar "página sem script executável" sem_script_executavel "$pagina"
+
+if [ -n "$EMAIL" ]; then
+  # A Cloudflare ofusca e-mail com um script que a CSP bloqueia; todo mailto precisa estar entre
+  # os marcadores <!--email_off--> (componente SemOfuscacao).
+  fora_dos_marcadores() { perl -0pe 's/<!--email_off-->.*?<!--\/email_off-->//gs' <<<"$1"; }
+  sem_email_exposto() { ! grep -q "$EMAIL" <<<"$(fora_dos_marcadores "$1")"; }
+  privacidade="$(curl -s -H "Host: $APEX" "$url/privacidade")"
+  checar "e-mail publicado na home" contem "$pagina" "mailto:$EMAIL"
+  checar "e-mail da home protegido da ofuscação" sem_email_exposto "$pagina"
+  checar "e-mail publicado na privacidade" contem "$privacidade" "mailto:$EMAIL"
+  checar "e-mail da privacidade protegido da ofuscação" sem_email_exposto "$privacidade"
+fi
 
 if [ "$falhas" -gt 0 ]; then
   echo "smoke: $falhas falha(s)"

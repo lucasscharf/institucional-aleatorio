@@ -19,3 +19,7 @@ A empresa precisa de uma página institucional que mude pouco, carregue rápido 
 
 - Mudar o texto é editar `src/data/*.ts` e publicar uma imagem nova.
 - Qualquer interação que precise de script (formulário, carrossel) exige rever a CSP e esta ADR.
+
+## Ajuste de 17/12/2026: e-mail e a ofuscação da Cloudflare
+
+A Cloudflare reescreve endereços de e-mail no HTML (Email Address Obfuscation) e injeta um script para decodificá-los. A CSP bloqueia esse script, e o visitante via "[email protected]". Os trechos com e-mail ficam dentro do componente `SemOfuscacao`, que emite os marcadores `<!--email_off-->` e `<!--/email_off-->`: a Cloudflare não mexe no que está entre eles. A CSP continua sem script, e a ofuscação segue ligada para as outras demos da zona. O smoke test constrói a imagem com um e-mail fictício e falha se algum `mailto` ficar fora dos marcadores.

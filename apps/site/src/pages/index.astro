@@ -12,6 +12,7 @@ import {
 
 import CtaButton from '../components/CtaButton.astro';
 import Section from '../components/Section.astro';
+import SemOfuscacao from '../components/SemOfuscacao.astro';
 import {
   CURRENT_PROJECT,
   EDUCATION,
@@ -342,23 +343,25 @@ const heroTags = [
           Conte o desafio: um sistema que precisa escalar, uma migração parada, alertas que ninguém
           leva a sério ou um produto novo. A primeira conversa é sem compromisso.
         </p>
-        <div class="flex flex-wrap gap-3">
-          {channels.map((channel, index) => {
-            const Icon = channelIcon[channel.kind];
-            const external = channel.kind !== 'email';
-            return (
-              <CtaButton
-                href={channel.href}
-                variant={index === 0 ? 'default' : 'outline'}
-                rel={external ? 'noopener' : undefined}
-                target={external ? '_blank' : undefined}
-              >
-                <Icon className="size-4" aria-hidden="true" />
-                {channelLabel[channel.kind]}
-              </CtaButton>
-            );
-          })}
-        </div>
+        <SemOfuscacao>
+          <div class="flex flex-wrap gap-3">
+            {channels.map((channel, index) => {
+              const Icon = channelIcon[channel.kind];
+              const external = channel.kind !== 'email';
+              return (
+                <CtaButton
+                  href={channel.href}
+                  variant={index === 0 ? 'default' : 'outline'}
+                  rel={external ? 'noopener' : undefined}
+                  target={external ? '_blank' : undefined}
+                >
+                  <Icon className="size-4" aria-hidden="true" />
+                  {channelLabel[channel.kind]}
+                </CtaButton>
+              );
+            })}
+          </div>
+        </SemOfuscacao>
         <p class="text-muted-foreground flex items-center gap-2 text-sm">
           <MapPin className="size-4" aria-hidden="true" />
           {CITY}, {STATE}. Atendimento remoto em todo o Brasil e no exterior.

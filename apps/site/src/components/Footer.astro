@@ -10,6 +10,7 @@ import {
   formatCnpj,
 } from '../data/site';
 import { AleatorioLogo } from './AleatorioLogo';
+import SemOfuscacao from './SemOfuscacao.astro';
 
 const cnpj = formatCnpj(CNPJ);
 const channels = contactChannels({
@@ -40,11 +41,13 @@ const year = new Date().getFullYear();
 
     <div class="flex flex-col gap-2 text-sm">
       <p class="font-semibold">Contato e redes</p>
-      {channels.map((channel) => (
-        <a href={channel.href} class="text-muted-foreground hover:text-foreground">
-          {channel.label}
-        </a>
-      ))}
+      <SemOfuscacao>
+        {channels.map((channel) => (
+          <a href={channel.href} class="text-muted-foreground hover:text-foreground">
+            {channel.label}
+          </a>
+        ))}
+      </SemOfuscacao>
       <a
         href={SOCIAL_LINKS.linkedin}
         rel="noopener"

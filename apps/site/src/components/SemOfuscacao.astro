@@ -1,0 +1,9 @@
+---
+// A Cloudflare troca e-mails por um script de decodificação, que a CSP (script-src 'none')
+// bloqueia: o visitante veria "[email protected]". Estes marcadores pedem que ela não mexa
+// no trecho (ADR-0001).
+---
+
+<Fragment set:html="<!--email_off-->" />
+<slot />
+<Fragment set:html="<!--/email_off-->" />
