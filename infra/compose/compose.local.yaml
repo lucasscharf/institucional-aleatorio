@@ -1,0 +1,5 @@
+# Só para rodar na máquina: publica o site em 127.0.0.1.
+services:
+  site:
+    ports:
+      - '127.0.0.1:${SITE_PORT:-8450}:8080'

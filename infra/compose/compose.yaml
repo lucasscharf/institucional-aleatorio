@@ -1,0 +1,30 @@
+# Site institucional. O servidor de demos sobrepõe este arquivo com o compose.demo.yaml dele,
+# que pendura o serviço na rede demos-edge (ADR-0002). Localmente, use também compose.local.yaml.
+name: institucional
+
+services:
+  site:
+    build:
+      context: ../..
+      dockerfile: infra/docker/site.Dockerfile
+      args:
+        SITE_URL: ${SITE_URL:-https://aleatoriosolucoes.com.br}
+        CONTACT_EMAIL: ${CONTACT_EMAIL:-}
+        CONTACT_WHATSAPP: ${CONTACT_WHATSAPP:-}
+        CNPJ: ${CNPJ:-}
+    image: ${SITE_IMAGE:-institucional-site:local}
+    environment:
+      SITE_HOST: ${SITE_HOST:-aleatoriosolucoes.com.br}
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /config:uid=65534,gid=65534
+      - /data:uid=65534,gid=65534
+    mem_limit: 64m
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
