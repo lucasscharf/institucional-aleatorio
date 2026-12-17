@@ -1,0 +1,48 @@
+---
+import { COMPANY_NAME, contactChannels } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const email = contactChannels({ email: import.meta.env.PUBLIC_CONTACT_EMAIL }).find(
+  (channel) => channel.kind === 'email',
+);
+---
+
+<BaseLayout
+  title="Política de privacidade"
+  description={`Como o site da ${COMPANY_NAME} trata dados pessoais.`}
+>
+  <article class="prose-site max-w-content mx-auto px-4 py-16">
+    <h1 class="mb-2 text-3xl font-bold tracking-tight md:text-4xl">Política de privacidade</h1>
+    <p class="text-muted-foreground">Atualizada em 17 de dezembro de 2026.</p>
+
+    <h2>O que este site coleta</h2>
+    <p>
+      Nada. O site da {COMPANY_NAME} não tem formulário, não usa cookies, não usa ferramentas de
+      análise de audiência e não carrega recursos de terceiros: fontes, imagens e estilos vêm do
+      próprio domínio.
+    </p>
+
+    <h2>Registros técnicos</h2>
+    <p>
+      O site é entregue pela rede da Cloudflare, que processa o endereço IP e dados técnicos da
+      requisição para entregar a página e protegê-la contra abuso, conforme a política de
+      privacidade dela. Não usamos esses registros para identificar visitantes.
+    </p>
+
+    <h2>Quando você entra em contato</h2>
+    <p>
+      Se você nos procurar por e-mail, WhatsApp ou LinkedIn, usaremos os dados que você enviar
+      apenas para responder e conduzir a conversa sobre o seu projeto (LGPD, art. 7º, incisos V e
+      IX). Você pode pedir a qualquer momento para consultar, corrigir ou excluir esses dados.
+    </p>
+
+    <h2>Contato sobre privacidade</h2>
+    {email ? (
+      <p>
+        Escreva para <a href={email.href}>{email.label}</a>.
+      </p>
+    ) : (
+      <p>Use o mesmo canal pelo qual você falou conosco, ou os canais da seção de contato.</p>
+    )}
+  </article>
+</BaseLayout>

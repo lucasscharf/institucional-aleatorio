@@ -1,0 +1,52 @@
+---
+import { MenuIcon } from 'lucide-react';
+
+import { NAV_LINKS } from '../data/site';
+import CtaButton from './CtaButton.astro';
+import Logo from './Logo.astro';
+---
+
+<header class="bg-background/95 border-border sticky top-0 z-40 border-b backdrop-blur">
+  <div class="max-w-content mx-auto flex h-16 items-center justify-between gap-4 px-4">
+    <Logo />
+
+    <nav aria-label="Menu principal" class="hidden items-center gap-1 lg:flex">
+      {NAV_LINKS.map((link) => (
+        <a
+          href={link.href}
+          class="text-foreground hover:bg-accent hover:text-accent-foreground rounded-md px-3 py-2 text-sm font-medium"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="hidden lg:block">
+      <CtaButton size="default" />
+    </div>
+
+    <!-- Menu do celular sem JavaScript: <details> nativo. -->
+    <details class="group relative lg:hidden">
+      <summary
+        class="hover:bg-accent size-touch flex cursor-pointer list-none items-center justify-center rounded-md [&::-webkit-details-marker]:hidden"
+        aria-label="Abrir menu"
+      >
+        <MenuIcon className="size-6" aria-hidden="true" />
+      </summary>
+      <nav
+        aria-label="Menu do celular"
+        class="bg-popover text-popover-foreground border-border absolute right-0 mt-2 flex w-64 flex-col gap-1 rounded-lg border p-2 shadow-lg"
+      >
+        {NAV_LINKS.map((link) => (
+          <a
+            href={link.href}
+            class="hover:bg-accent hover:text-accent-foreground min-h-touch flex items-center rounded-md px-3 font-medium"
+          >
+            {link.label}
+          </a>
+        ))}
+        <CtaButton size="default" class="mt-2 w-full" />
+      </nav>
+    </details>
+  </div>
+</header>

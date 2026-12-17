@@ -1,0 +1,81 @@
+---
+import {
+  CITY,
+  COMPANY_NAME,
+  NAV_LINKS,
+  SOCIAL_LINKS,
+  STATE,
+  contactChannels,
+  formatCnpj,
+} from '../data/site';
+import { AleatorioLogo } from './AleatorioLogo';
+
+const cnpj = formatCnpj(import.meta.env.PUBLIC_CNPJ);
+const channels = contactChannels({
+  email: import.meta.env.PUBLIC_CONTACT_EMAIL,
+  whatsapp: import.meta.env.PUBLIC_CONTACT_WHATSAPP,
+}).filter((channel) => channel.kind !== 'linkedin');
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-muted border-border border-t">
+  <div class="max-w-content mx-auto grid gap-10 px-4 py-12 md:grid-cols-[2fr_1fr_1fr]">
+    <div class="flex max-w-sm flex-col gap-4">
+      <AleatorioLogo />
+      <p class="text-muted-foreground text-sm">
+        Consultoria e desenvolvimento de software. {CITY}, {STATE}, com atendimento remoto em todo o
+        Brasil e no exterior.
+      </p>
+    </div>
+
+    <nav aria-label="Rodapé" class="flex flex-col gap-2 text-sm">
+      <p class="font-semibold">Navegação</p>
+      {NAV_LINKS.map((link) => (
+        <a href={link.href} class="text-muted-foreground hover:text-foreground">
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex flex-col gap-2 text-sm">
+      <p class="font-semibold">Contato e redes</p>
+      {channels.map((channel) => (
+        <a href={channel.href} class="text-muted-foreground hover:text-foreground">
+          {channel.label}
+        </a>
+      ))}
+      <a
+        href={SOCIAL_LINKS.linkedin}
+        rel="noopener"
+        target="_blank"
+        class="text-muted-foreground hover:text-foreground"
+      >
+        LinkedIn
+      </a>
+      <a
+        href={SOCIAL_LINKS.github}
+        rel="noopener"
+        target="_blank"
+        class="text-muted-foreground hover:text-foreground"
+      >
+        GitHub
+      </a>
+      <a
+        href={SOCIAL_LINKS.blog}
+        rel="noopener"
+        target="_blank"
+        class="text-muted-foreground hover:text-foreground"
+      >
+        Blog
+      </a>
+    </div>
+  </div>
+  <div class="border-border border-t">
+    <div class="max-w-content text-muted-foreground mx-auto flex flex-col gap-2 px-4 py-6 text-xs md:flex-row md:justify-between">
+      <p>{`© ${year} ${COMPANY_NAME}${cnpj ? `. CNPJ ${cnpj}` : ''}`}</p>
+      <a href="/privacidade" class="hover:text-foreground">
+        Política de privacidade
+      </a>
+    </div>
+  </div>
+</footer>

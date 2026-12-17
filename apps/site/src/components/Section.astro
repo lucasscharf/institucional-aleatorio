@@ -1,0 +1,36 @@
+---
+type Props = {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+  muted?: boolean;
+  class?: string;
+};
+
+const { id, eyebrow, title, subtitle, muted = false, class: className } = Astro.props;
+const titleId = id && title ? `${id}-titulo` : undefined;
+---
+
+<section
+  id={id}
+  aria-labelledby={titleId}
+  class:list={[muted ? 'bg-muted' : 'bg-background', 'py-16 md:py-24', className]}
+>
+  <div class="max-w-content mx-auto px-4">
+    {(eyebrow || title || subtitle) && (
+      <div class="mb-12 flex max-w-3xl flex-col gap-3">
+        {eyebrow && (
+          <p class="text-primary text-sm font-semibold tracking-wide uppercase">{eyebrow}</p>
+        )}
+        {title && (
+          <h2 id={titleId} class="text-3xl font-semibold tracking-tight text-balance md:text-4xl">
+            {title}
+          </h2>
+        )}
+        {subtitle && <p class="text-muted-foreground text-lg text-pretty">{subtitle}</p>}
+      </div>
+    )}
+    <slot />
+  </div>
+</section>

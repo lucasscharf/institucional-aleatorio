@@ -1,0 +1,44 @@
+/* Tailwind, fonte Inter e tokens vêm do design system. Não defina cores aqui. */
+@import '@aleatoriosolucoes/ui/styles.css';
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* O cabeçalho fixo não cobre o título da seção ao navegar pelas âncoras. */
+  section[id] {
+    scroll-margin-top: 4rem;
+  }
+
+  .prose-site h2 {
+    @apply mt-10 mb-3 text-2xl font-semibold tracking-tight;
+  }
+
+  .prose-site p,
+  .prose-site ul {
+    @apply text-foreground/90 mb-4 text-base leading-7;
+  }
+
+  .prose-site ul {
+    @apply list-disc pl-6;
+  }
+
+  .prose-site a {
+    @apply text-primary underline underline-offset-4;
+  }
+}
+
+@layer utilities {
+  /*
+   * Grade sutil do hero, com a cor de borda do tema. Usa --border, e não --color-border, porque
+   * este é resolvido no :root e não acompanharia o tema escuro do hero.
+   */
+  .bg-grade {
+    background-image:
+      linear-gradient(to right, var(--border) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+    background-size: 3rem 3rem;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black 30%, transparent 100%);
+  }
+}

@@ -1,0 +1,369 @@
+---
+import { Badge } from '@aleatoriosolucoes/ui/components/badge';
+import {
+  ArrowRight,
+  Building2,
+  Check,
+  ExternalLink,
+  Mail,
+  MapPin,
+  MessageCircle,
+} from 'lucide-react';
+
+import CtaButton from '../components/CtaButton.astro';
+import Section from '../components/Section.astro';
+import {
+  CURRENT_PROJECT,
+  EDUCATION,
+  HIGHLIGHTS,
+  METHOD_STEPS,
+  RESULTS,
+  SECTORS,
+  SERVICES,
+  TECHNOLOGIES,
+  TIMELINE,
+} from '../data/conteudo';
+import { CITY, COMPANY_NAME, DESCRIPTION, STATE, contactChannels } from '../data/site';
+import { organizationJsonLd } from '../data/structured-data';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const channels = contactChannels({
+  email: import.meta.env.PUBLIC_CONTACT_EMAIL,
+  whatsapp: import.meta.env.PUBLIC_CONTACT_WHATSAPP,
+});
+const channelIcon = { email: Mail, whatsapp: MessageCircle, linkedin: ExternalLink } as const;
+const channelLabel = {
+  email: 'Enviar e-mail',
+  whatsapp: 'Conversar no WhatsApp',
+  linkedin: 'Falar pelo LinkedIn',
+} as const;
+
+const heroMetrics = [
+  { label: 'Análise de risco, p99', before: '10 s', after: '1,5 s' },
+  { label: 'Tempo até o merge', before: '3 dias', after: '30 min' },
+  { label: 'Times com plantão', before: '5', after: '50' },
+];
+const heroTags = [
+  'Java e Quarkus',
+  'React e Next.js',
+  'Observabilidade',
+  'Segurança',
+  'IA aplicada',
+];
+---
+
+<BaseLayout
+  title={COMPANY_NAME}
+  description={DESCRIPTION}
+  jsonLd={[organizationJsonLd(Astro.site?.toString() ?? 'https://aleatoriosolucoes.com.br')]}
+>
+  <div class="dark">
+    <section
+      class="bg-background text-foreground relative overflow-hidden"
+      aria-labelledby="hero-titulo"
+    >
+      <div
+        class="bg-grade pointer-events-none absolute inset-0 opacity-60"
+        aria-hidden="true"
+      ></div>
+      <div class="max-w-content relative mx-auto grid items-center gap-12 px-4 py-20 md:py-28 lg:grid-cols-[3fr_2fr]">
+        <div class="flex flex-col gap-6">
+          <p class="border-border text-muted-foreground inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1 text-sm">
+            <MapPin className="text-primary size-4" aria-hidden="true" />
+            Consultoria e desenvolvimento de software em {CITY}
+          </p>
+          <h1
+            id="hero-titulo"
+            class="text-4xl font-semibold tracking-tight text-balance md:text-5xl lg:text-6xl"
+          >
+            Software confiável para operações que não podem parar.
+          </h1>
+          <p class="text-muted-foreground max-w-2xl text-lg text-pretty md:text-xl">
+            Arquitetura, desenvolvimento e operação de sistemas críticos. Mais de 13 anos em
+            pagamentos, segurança, energia e gestão, agora a serviço da sua empresa.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <CtaButton />
+            <CtaButton href="/#servicos" variant="outline">
+              Conheça os serviços
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </CtaButton>
+          </div>
+          <ul class="flex flex-wrap gap-2" aria-label="Especialidades">
+            {heroTags.map((tag) => (
+              <li>
+                <Badge variant="secondary">{tag}</Badge>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="bg-card border-border rounded-xl border p-6 shadow-sm">
+          <p class="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
+            Em produção, antes e depois
+          </p>
+          <dl class="mt-4 flex flex-col divide-y">
+            {heroMetrics.map((metric) => (
+              <div class="flex items-center justify-between gap-4 py-4">
+                <dt class="text-sm">{metric.label}</dt>
+                <dd class="flex items-center gap-2 font-semibold tabular-nums">
+                  <span class="text-muted-foreground line-through decoration-1">
+                    {metric.before}
+                  </span>
+                  <ArrowRight className="text-muted-foreground size-4" aria-label="para" />
+                  <span class="text-primary text-lg">{metric.after}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p class="text-muted-foreground mt-2 text-xs">
+            Projetos do fundador em empresas anteriores. Detalhes em{' '}
+            <a href="/#resultados" class="text-primary underline underline-offset-4">
+              Resultados
+            </a>
+            .
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="bg-background border-border border-b" aria-label="Números">
+    <dl class="max-w-content mx-auto grid grid-cols-2 gap-8 px-4 py-12 md:grid-cols-4">
+      {HIGHLIGHTS.map((item) => (
+        <div class="flex flex-col gap-1">
+          <dt class="text-muted-foreground order-2 text-sm">{item.label}</dt>
+          <dd class="text-primary order-1 text-4xl font-semibold tracking-tight">{item.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <Section
+    id="servicos"
+    eyebrow="Serviços"
+    title="Da arquitetura à operação, com qualidade medida"
+    subtitle="Atuamos em produtos novos e em sistemas que já sustentam o negócio. O escopo é seu: um diagnóstico pontual, uma equipe para entregar um produto ou apoio contínuo ao seu time."
+  >
+    <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {SERVICES.map((service) => (
+        <li class="bg-card text-card-foreground flex flex-col gap-4 rounded-xl border p-6 shadow-sm">
+          <span class="bg-accent text-accent-foreground flex size-11 items-center justify-center rounded-lg">
+            <service.icon className="size-6" aria-hidden="true" />
+          </span>
+          <h3 class="text-lg font-semibold">{service.title}</h3>
+          <p class="text-muted-foreground">{service.description}</p>
+          <ul class="flex flex-col gap-2 pt-1 text-sm">
+            {service.items.map((item) => (
+              <li class="flex gap-2">
+                <Check className="text-primary mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section
+    id="resultados"
+    muted
+    eyebrow="Experiência"
+    title="Resultados em sistemas de produção"
+    subtitle="Números de projetos que o nosso fundador conduziu em empresas de pagamentos, serviços e energia. As empresas aparecem como referência da experiência."
+  >
+    <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {RESULTS.map((result) => (
+        <li class="bg-card text-card-foreground flex flex-col gap-3 rounded-xl border p-6 shadow-sm">
+          <p class="text-primary text-3xl font-semibold tracking-tight tabular-nums">
+            {result.value}
+          </p>
+          <h3 class="font-semibold">{result.title}</h3>
+          <p class="text-muted-foreground text-sm">{result.context}</p>
+          <p class="text-muted-foreground mt-auto flex items-center gap-2 pt-2 text-xs">
+            <Building2 className="size-4" aria-hidden="true" />
+            {result.source}
+          </p>
+        </li>
+      ))}
+    </ul>
+
+    <article class="bg-card text-card-foreground mt-6 grid gap-6 rounded-xl border p-6 shadow-sm md:grid-cols-2 md:p-8">
+      <div class="flex flex-col gap-3">
+        <Badge className="w-fit">Projeto atual da Aleatório</Badge>
+        <h3 class="text-2xl font-semibold tracking-tight">{CURRENT_PROJECT.title}</h3>
+        <p class="text-muted-foreground">{CURRENT_PROJECT.description}</p>
+      </div>
+      <ul class="flex flex-col justify-center gap-3">
+        {CURRENT_PROJECT.facts.map((fact) => (
+          <li class="flex gap-2">
+            <Check className="text-primary mt-0.5 size-5 shrink-0" aria-hidden="true" />
+            {fact}
+          </li>
+        ))}
+      </ul>
+    </article>
+  </Section>
+
+  <Section
+    id="setores"
+    eyebrow="Setores"
+    title="Experiência em mercados regulados e de missão crítica"
+  >
+    <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {SECTORS.map((sector) => (
+        <li class="flex items-start gap-3 rounded-lg border p-4">
+          <sector.icon className="text-primary mt-0.5 size-5 shrink-0" aria-hidden="true" />
+          <div>
+            <p class="font-semibold">{sector.name}</p>
+            <p class="text-muted-foreground text-sm">{sector.detail}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section
+    id="metodo"
+    muted
+    eyebrow="Método"
+    title="Cada decisão registrada, cada entrega verificada"
+    subtitle="O mesmo processo que usamos nos nossos produtos: previsível para quem contrata e fácil de continuar para quem herda o código."
+  >
+    <ol class="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+      {METHOD_STEPS.map((step, index) => (
+        <li class="flex flex-col gap-3">
+          <span class="bg-primary text-primary-foreground flex size-10 items-center justify-center rounded-full font-semibold tabular-nums">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <h3 class="text-lg font-semibold">{step.title}</h3>
+          <p class="text-muted-foreground">{step.description}</p>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section id="sobre" eyebrow="Quem somos" title="Engenharia sênior, com atendimento direto">
+    <div class="grid gap-12 lg:grid-cols-2">
+      <div class="flex flex-col gap-4 text-lg">
+        <p>
+          A {COMPANY_NAME} nasceu em {CITY} para levar a empresas de todos os tamanhos o padrão de
+          engenharia das grandes plataformas digitais: decisões registradas, testes automatizados e
+          sistemas observáveis.
+        </p>
+        <p class="text-muted-foreground">
+          À frente está João Lucas Scharf, arquiteto de software com mais de 13 anos de experiência
+          em sistemas de alta confiabilidade. Ele liderou engenharia de plataforma e segurança no
+          Nubank, foi arquiteto da Trustly, fintech sueca que opera nos Estados Unidos, e conduziu a
+          estratégia de observabilidade da Housecall Pro.
+        </p>
+        <p class="text-muted-foreground">
+          Quem contrata a Aleatório fala direto com quem desenha e escreve o software, em português
+          ou em inglês.
+        </p>
+
+        <div class="bg-muted mt-4 rounded-xl p-6">
+          <h3 class="mb-4 text-base font-semibold">Formação e certificações</h3>
+          <ul class="flex flex-col gap-3 text-base">
+            {EDUCATION.map((item) => (
+              <li class="flex flex-wrap items-baseline justify-between gap-x-4">
+                <span>{item.title}</span>
+                <span class="text-muted-foreground text-sm">
+                  {item.org}, {item.year}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="mb-6 text-base font-semibold">Trajetória do fundador</h3>
+        <ol class="border-border flex flex-col gap-6 border-l pl-6">
+          {TIMELINE.map((entry) => (
+            <li class="relative">
+              <span
+                class="bg-primary ring-background absolute top-1.5 -left-[1.82rem] size-3 rounded-full ring-4"
+                aria-hidden="true"
+              />
+              <p class="text-muted-foreground text-sm">{entry.period}</p>
+              <p class="font-semibold">
+                {entry.role}, {entry.org}
+              </p>
+              <p class="text-muted-foreground text-sm">{entry.summary}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="tecnologias" muted eyebrow="Tecnologias" title="Ferramentas que usamos em produção">
+    <dl class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      {TECHNOLOGIES.map((group) => (
+        <div class="flex flex-col gap-3">
+          <dt class="font-semibold">{group.group}</dt>
+          <dd>
+            <ul class="flex flex-wrap gap-2">
+              {group.items.map((item) => (
+                <li>
+                  <Badge variant="outline" className="bg-background">
+                    {item}
+                  </Badge>
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </Section>
+
+  <div class="dark">
+    <section
+      id="contato"
+      class="bg-background text-foreground relative overflow-hidden"
+      aria-labelledby="contato-titulo"
+    >
+      <div
+        class="bg-grade pointer-events-none absolute inset-0 opacity-40"
+        aria-hidden="true"
+      ></div>
+      <div class="max-w-content relative mx-auto flex flex-col items-start gap-6 px-4 py-20 md:py-24">
+        <p class="text-primary text-sm font-semibold tracking-wide uppercase">Contato</p>
+        <h2
+          id="contato-titulo"
+          class="max-w-3xl text-3xl font-semibold tracking-tight text-balance md:text-4xl"
+        >
+          Vamos conversar sobre o seu projeto?
+        </h2>
+        <p class="text-muted-foreground max-w-2xl text-lg text-pretty">
+          Conte o desafio: um sistema que precisa escalar, uma migração parada, alertas que ninguém
+          leva a sério ou um produto novo. A primeira conversa é sem compromisso.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          {channels.map((channel, index) => {
+            const Icon = channelIcon[channel.kind];
+            const external = channel.kind !== 'email';
+            return (
+              <CtaButton
+                href={channel.href}
+                variant={index === 0 ? 'default' : 'outline'}
+                rel={external ? 'noopener' : undefined}
+                target={external ? '_blank' : undefined}
+              >
+                <Icon className="size-4" aria-hidden="true" />
+                {channelLabel[channel.kind]}
+              </CtaButton>
+            );
+          })}
+        </div>
+        <p class="text-muted-foreground flex items-center gap-2 text-sm">
+          <MapPin className="size-4" aria-hidden="true" />
+          {CITY}, {STATE}. Atendimento remoto em todo o Brasil e no exterior.
+        </p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

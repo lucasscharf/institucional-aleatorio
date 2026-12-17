@@ -1,0 +1,21 @@
+# Node
+node_modules/
+dist/
+.astro/
+coverage/
+*.tsbuildinfo
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+# Env e segredos
+.env
+.env.*
+!.env.example
+# SO
+.DS_Store
+# Worktrees dos agentes
+.claude/worktrees/
+# SonarScanner
+.scannerwork/
+.sonar-home/

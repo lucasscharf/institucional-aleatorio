@@ -1,0 +1,25 @@
+---
+import { buttonVariants } from '@aleatoriosolucoes/ui/components/button';
+
+type Props = {
+  href?: string;
+  variant?: 'default' | 'outline' | 'secondary' | 'ghost';
+  size?: 'default' | 'sm' | 'lg';
+  class?: string;
+  rel?: string;
+  target?: string;
+};
+
+const {
+  href = '/#contato',
+  variant = 'default',
+  size = 'lg',
+  class: className,
+  rel,
+  target,
+} = Astro.props;
+---
+
+<a href={href} rel={rel} target={target} class={buttonVariants({ variant, size, className })}>
+  <slot>Fale com a gente</slot>
+</a>
